@@ -6,163 +6,59 @@
 <title>Управление схватом</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #f4f5f7;
-    --surface: #ffffff;
-    --border: #d0d4da;
-    --line: #e3e6ea;
-    --text: #1c2126;
-    --text-dim: #5c6570;
-    --accent: #2563eb;
-    --ok: #15803d;
+    --bg: #f4f5f7; --surface: #ffffff; --border: #d0d4da; --line: #e3e6ea;
+    --text: #1c2126; --text-dim: #5c6570; --accent: #2563eb; --ok: #15803d; --err: #b91c1c;
   }
-
   body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
+    font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;
   }
-
-  .panel {
-    width: 100%;
-    max-width: 480px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-  }
-
+  .panel { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
   .header {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .header .conn {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--text-dim);
-  }
-
+  .header .conn { font-size: 12px; font-weight: 400; color: var(--text-dim); }
+  .header .conn.online { color: var(--ok); }
+  .header .conn.offline { color: var(--err); }
   .body { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
-
-  .viz {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 16px;
-    text-align: center;
-  }
+  .viz { border: 1px solid var(--line); border-radius: 4px; padding: 16px; text-align: center; }
   .viz svg { width: 100%; max-width: 300px; height: 140px; }
-  .viz-readout {
-    margin-top: 6px;
-    font-size: 14px;
-    color: var(--text-dim);
-  }
+  .viz-readout { margin-top: 6px; font-size: 14px; color: var(--text-dim); }
   .viz-readout b { color: var(--text); font-size: 16px; }
-
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 12px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    background: var(--surface);
-    color: var(--text);
+    border: 1px solid var(--border); border-radius: 4px; padding: 12px; font-family: inherit;
+    font-size: 14px; font-weight: 600; cursor: pointer; background: var(--surface); color: var(--text);
   }
   .btn:hover:not(:disabled) { background: #f0f2f5; }
   .btn:active:not(:disabled) { background: #e8ebef; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
   .slider-block { border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
-  .slider-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: var(--text-dim);
-  }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 13px; color: var(--text-dim); }
   .slider-head b { color: var(--text); font-size: 15px; }
-  input[type="range"] {
-    width: 100%;
-    height: 4px;
-    -webkit-appearance: none;
-    appearance: none;
-    background: var(--border);
-    border-radius: 2px;
-    outline: none;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: none;
-    cursor: pointer;
-  }
-  .slider-ends {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--text-dim);
-  }
-
-  .telemetry {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .tele {
-    padding: 12px 8px;
-    text-align: center;
-    border-right: 1px solid var(--line);
-  }
+  input[type="range"] { width: 100%; height: 4px; -webkit-appearance: none; appearance: none; background: var(--border); border-radius: 2px; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; }
+  .slider-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--text-dim); }
+  .telemetry { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .tele { padding: 12px 8px; text-align: center; border-right: 1px solid var(--line); }
   .tele:last-child { border-right: none; }
   .tele .t-label { font-size: 11px; color: var(--text-dim); }
   .tele .t-val { font-size: 16px; font-weight: 600; margin-top: 4px; }
   .tele .t-val.ok { color: var(--ok); }
-
-  .status {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 10px 14px;
-    font-size: 13px;
-    display: flex;
-    justify-content: space-between;
-    color: var(--text-dim);
-  }
+  .status { border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; font-size: 13px; display: flex; justify-content: space-between; color: var(--text-dim); }
   .status b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
 
 <div class="panel">
-
   <div class="header">
     <span>Управление схватом</span>
-    <span class="conn" id="conn">демо-режим</span>
+    <span class="conn" id="conn">соединение…</span>
   </div>
-
   <div class="body">
 
     <div class="viz">
@@ -170,86 +66,56 @@
         <rect x="30" y="112" width="240" height="10" fill="#c2c8d0"/>
         <circle cx="150" cy="117" r="7" fill="#8a929c"/>
         <ellipse id="bottle" cx="150" cy="62" rx="28" ry="46" fill="none" stroke="#8a929c" stroke-width="1.5"/>
-        <g id="jawL">
-          <rect x="-8" y="34" width="8" height="78" fill="#5c6570"/>
-          <rect x="-40" y="104" width="36" height="8" fill="#9aa2ac"/>
-        </g>
-        <g id="jawR">
-          <rect x="0" y="34" width="8" height="78" fill="#5c6570"/>
-          <rect x="4" y="104" width="36" height="8" fill="#9aa2ac"/>
-        </g>
+        <g id="jawL"><rect x="-8" y="34" width="8" height="78" fill="#5c6570"/><rect x="-40" y="104" width="36" height="8" fill="#9aa2ac"/></g>
+        <g id="jawR"><rect x="0" y="34" width="8" height="78" fill="#5c6570"/><rect x="4" y="104" width="36" height="8" fill="#9aa2ac"/></g>
       </svg>
-      <div class="viz-readout">Раскрытие губок: <b id="gapVal">90</b> мм</div>
+      <div class="viz-readout">Раскрытие губок: <b id="gapVal">—</b> мм</div>
     </div>
 
     <div class="actions">
-      <button class="btn" id="btnGrip" onclick="doGrip()">Захват</button>
-      <button class="btn" id="btnRelease" onclick="doRelease()">Отпустить</button>
+      <button class="btn" id="btnGrip" onclick="cmd('/grip')">Захват</button>
+      <button class="btn" id="btnRelease" onclick="cmd('/release')">Отпустить</button>
     </div>
 
     <div class="slider-block">
       <div class="slider-head">
         <span>Угол сервопривода (ручной режим)</span>
-        <span><b id="angleVal">0</b>°</span>
+        <span><b id="angleVal">—</b>°</span>
       </div>
-      <input type="range" id="angleSlider" min="0" max="67" value="0" oninput="onSlider(this.value)">
-      <div class="slider-ends">
-        <span>0° — раскрыто, 90 мм</span>
-        <span>67° — зажато, 62 мм</span>
-      </div>
+      <input type="range" id="angleSlider" min="0" max="67" value="0" onchange="setAngle(this.value)" oninput="previewAngle(this.value)">
+      <div class="slider-ends"><span>0° — раскрыто, 90 мм</span><span>67° — зажато, 62 мм</span></div>
     </div>
 
     <div class="telemetry">
-      <div class="tele">
-        <div class="t-label">Угол</div>
-        <div class="t-val" id="teleAngle">0°</div>
-      </div>
-      <div class="tele">
-        <div class="t-label">Состояние</div>
-        <div class="t-val" id="teleState">раскрыт</div>
-      </div>
-      <div class="tele">
-        <div class="t-label">Сила, Н</div>
-        <div class="t-val" id="teleForce">—</div>
-      </div>
+      <div class="tele"><div class="t-label">Угол</div><div class="t-val" id="teleAngle">—</div></div>
+      <div class="tele"><div class="t-label">Состояние</div><div class="t-val" id="teleState">—</div></div>
+      <div class="tele"><div class="t-label">Сила, Н</div><div class="t-val" id="teleForce">—</div></div>
     </div>
 
     <div class="status">
-      <span>Статус: <b id="statusText">ожидание</b></span>
+      <span>Статус: <b id="statusText">…</b></span>
       <span id="statusTime">--:--:--</span>
     </div>
-
   </div>
 </div>
 
 <script>
-  const ANGLE_OPEN = 0, ANGLE_CLOSED = 67, GAP_OPEN = 90, GAP_CLOSED = 62;
-  const isLive = (location.protocol === 'http:' && location.hostname.startsWith('192.168.4.'));
-
-  const CENTER_X = 150, SCALE = 0.85;
-  const BOTTLE_FREE_MM = 66, GRIP_THRESHOLD = 70;
-
-  let angle = 0, busy = false;
+  // Вся логика состояния — на СЕРВЕРЕ. Браузер только шлёт команды и
+  // показывает то, что вернул сервер. Сам по себе он состояние не меняет.
+  const CENTER_X = 150, SCALE = 0.85, BOTTLE_FREE_MM = 66, GRIP_THRESHOLD = 70;
   const el = id => document.getElementById(id);
 
   function nowTime() {
     const d = new Date();
     return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2,'0')).join(':');
   }
-  function setStatus(text) {
-    el('statusText').textContent = text;
-    el('statusTime').textContent = nowTime();
-  }
-  function angleToGap(a) {
-    const t = (a - ANGLE_OPEN) / (ANGLE_CLOSED - ANGLE_OPEN);
-    return Math.round(GAP_OPEN + t * (GAP_CLOSED - GAP_OPEN));
-  }
-  function render() {
-    const gap = angleToGap(angle);
+
+  // Отрисовать состояние, ПОЛУЧЕННОЕ ОТ СЕРВЕРА
+  function applyStatus(s) {
+    const gap = s.gap;
     const halfGapPx = (gap / 2) * SCALE;
     el('jawL').setAttribute('transform', `translate(${CENTER_X - halfGapPx},0)`);
     el('jawR').setAttribute('transform', `translate(${CENTER_X + halfGapPx},0)`);
-
     let rMm = BOTTLE_FREE_MM / 2;
     if (gap < BOTTLE_FREE_MM) rMm = gap / 2;
     el('bottle').setAttribute('rx', (rMm * SCALE).toFixed(1));
@@ -257,75 +123,71 @@
     el('bottle').setAttribute('stroke', gripped ? '#15803d' : '#8a929c');
 
     el('gapVal').textContent = gap;
-    el('angleVal').textContent = Math.round(angle);
-    el('teleAngle').textContent = Math.round(angle) + '°';
-    const state = angle <= 5 ? 'раскрыт' : (gripped ? 'захват' : 'движение');
-    el('teleState').textContent = state;
-    el('teleState').className = 't-val ' + (gripped ? 'ok' : '');
+    el('angleVal').textContent = s.angle;
+    el('angleSlider').value = s.angle;
+    el('teleAngle').textContent = s.angle + '°';
+    el('teleState').textContent = s.state;
+    el('teleState').className = 't-val ' + (s.gripping ? 'ok' : '');
+    el('teleForce').textContent = s.force ? s.force : '—';
+    el('teleForce').className = 't-val ' + (s.force ? 'ok' : '');
   }
 
-  async function send(path) {
-    if (isLive) {
-      try { const r = await fetch(path); return await r.text(); }
-      catch(e) { setStatus('нет связи с устройством'); return null; }
-    }
-    return 'OK';
+  function setConn(online) {
+    const c = el('conn');
+    c.textContent = online ? 'сервер на связи' : 'нет связи с сервером';
+    c.className = 'conn ' + (online ? 'online' : 'offline');
   }
+  function setStatus(text) { el('statusText').textContent = text; el('statusTime').textContent = nowTime(); }
 
-  function animateTo(target, label, onDone) {
-    if (busy) return;
-    busy = true;
+  // Отправить команду НА СЕРВЕР и применить его ответ
+  async function cmd(path) {
     el('btnGrip').disabled = true; el('btnRelease').disabled = true;
-    setStatus(label);
-    const start = angle, t0 = performance.now(), dur = 700;
-    function step(now) {
-      const k = Math.min((now - t0) / dur, 1);
-      angle = start + (target - start) * k;
-      el('angleSlider').value = angle;
-      render();
-      if (k < 1) requestAnimationFrame(step);
-      else { angle = target; render(); busy = false; el('btnGrip').disabled = false; el('btnRelease').disabled = false; if (onDone) onDone(); }
-    }
-    requestAnimationFrame(step);
-  }
-
-  async function doGrip() {
-    await send('/grip');
-    animateTo(ANGLE_CLOSED, 'захват…', () => {
-      setStatus('бутылка зажата');
-      el('teleForce').textContent = isLive ? '—' : '16';
-      el('teleForce').className = 't-val ok';
-    });
-  }
-  async function doRelease() {
-    await send('/release');
-    animateTo(ANGLE_OPEN, 'отпускание…', () => {
-      setStatus('губки раскрыты');
-      el('teleForce').textContent = '—';
-      el('teleForce').className = 't-val';
-    });
-  }
-  function onSlider(v) {
-    if (busy) return;
-    angle = Number(v);
-    render();
-    send('/servo?angle=' + Math.round(angle));
-    setStatus('ручной угол ' + Math.round(angle) + '°');
-  }
-
-  async function poll() {
-    if (!isLive) return;
+    setStatus('запрос на сервер…');
     try {
-      const r = await fetch('/status'); const j = await r.json();
-      if (typeof j.angle === 'number') { angle = j.angle; el('angleSlider').value = angle; render(); }
-      if (j.force !== undefined && j.force !== null) { el('teleForce').textContent = j.force; el('teleForce').className = 't-val ok'; }
-    } catch(e) {}
+      const r = await fetch(path, { method: 'POST' });
+      const s = await r.json();
+      applyStatus(s);
+      setConn(true);
+      setStatus(path === '/grip' ? 'команда «захват» выполнена' : 'команда «отпустить» выполнена');
+    } catch (e) {
+      setConn(false);
+      setStatus('ошибка: сервер недоступен');
+    } finally {
+      el('btnGrip').disabled = false; el('btnRelease').disabled = false;
+    }
   }
 
-  el('conn').textContent = isLive ? 'устройство 192.168.4.1' : 'демо-режим';
-  render();
-  setStatus('ожидание');
-  if (isLive) setInterval(poll, 500);
+  // Ползунок: показать число сразу, а угол задать на сервере при отпускании
+  function previewAngle(v) { el('angleVal').textContent = v; }
+  async function setAngle(v) {
+    setStatus('установка угла на сервере…');
+    try {
+      const r = await fetch('/servo?angle=' + Math.round(v), { method: 'POST' });
+      const s = await r.json();
+      applyStatus(s);
+      setConn(true);
+      setStatus('угол установлен: ' + s.angle + '°');
+    } catch (e) {
+      setConn(false);
+      setStatus('ошибка: сервер недоступен');
+    }
+  }
+
+  // Периодический опрос состояния С СЕРВЕРА (если кто-то изменил его в другой вкладке — увидим)
+  async function poll() {
+    try {
+      const r = await fetch('/status');
+      const s = await r.json();
+      // не перетираем угол, пока пользователь тянет ползунок
+      if (document.activeElement !== el('angleSlider')) applyStatus(s);
+      setConn(true);
+    } catch (e) {
+      setConn(false);
+    }
+  }
+
+  poll();
+  setInterval(poll, 1000);
 </script>
 
 </body>
